@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head> <meta name="google-site-verification" content="LnGcAuyjzJA-HpRJWqXRv8kQbqEvUd4twsK-TcOroRg" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Bite — Aurora Smart Canteen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Aurora Mesh Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-grid"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="glass-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Campus Bite</span>
+          <span class="brand-tag">AURORA KITCHEN</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="userBadge" class="user-badge hidden">
+          <span class="status-dot"></span>
+          <span id="userBadgeText">1RV23CS045</span>
+        </div>
+
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">
+          <svg id="sunIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moonIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="logoutBtn" class="btn-ghost hidden">Switch Role / Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: DUAL-ROLE LOGIN SCREEN -->
+  <main id="loginView" class="container center-stage">
+    <div class="login-card glass-panel">
+      <div class="login-glow"></div>
+      <div class="login-header">
+        <span class="pill-badge">Smart Campus Dining v3.2 • AI + Multi-Pay</span>
+        <h1>Welcome to <span class="aurora-text">Campus Bite</span></h1>
+        <p>Sign in with your University Seat Number (USN) to order fresh meals, or open the Canteen Staff Kitchen Console.</p>
+      </div>
+
+      <div class="role-tabs" role="tablist">
+        <button id="tabStudent" class="role-tab active" role="tab" aria-selected="true">Student Login</button>
+        <button id="tabStaff" class="role-tab" role="tab" aria-selected="false">Canteen Staff</button>
+      </div>
+
+      <!-- Student Login Form -->
+      <form id="studentLoginForm" class="auth-form">
+        <div class="input-group">
+          <label for="studentUsn">University Seat Number (USN)</label>
+          <input type="text" id="studentUsn" placeholder="e.g. 1MS23CS084" required autocomplete="off" />
+          <small class="input-hint">Format: College Code + Year + Branch + Roll (e.g., 1RV23CS045)</small>
+        </div>
+        <div class="input-group">
+          <label for="studentName">Student Name (Optional)</label>
+          <input type="text" id="studentName" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <p id="studentLoginError" class="error-msg hidden"></p>
+        <button type="submit" class="btn-aurora w-full">
+          <span>Enter Canteen Menu</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </form>
+
+      <!-- Canteen Staff Login Form -->
+      <form id="staffLoginForm" class="auth-form hidden">
+        <div class="input-group">
+          <label for="staffId">Staff Counter ID</label>
+          <input type="text" id="staffId" value="KITCHEN-01" required />
+        </div>
+        <div class="input-group">
+          <label for="staffPin">Kitchen Access PIN</label>
+          <input type="password" id="staffPin" placeholder="Enter PIN (Default: 1234)" required />
+          <small class="input-hint">Demo PIN: <strong>1234</strong> — View live student orders & set prep times</small>
+        </div>
+        <p id="staffLoginError" class="error-msg hidden"></p>
+        <button type="submit" class="btn-aurora w-full">
+          <span>Open Kitchen Console</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- VIEW 2: STUDENT PORTAL -->
+  <section id="studentView" class="container hidden">
+    <!-- Hero Banner & Craving Roulette -->
+    <div class="hero-grid">
+      <div class="hero-card glass-panel">
+        <span class="pill-badge">35 Authentic Indian &amp; Campus Dishes • AI Guide • 4 Payment Modes</span>
+        <h2>Skip the Lunch Rush.<br><span class="aurora-text">Track Every Bite Live.</span></h2>
+        <p>Order ahead with your USN from Breakfast, Lunch, Snacks &amp; Fresh Juices. Pay via UPI, Card, Campus Wallet, or Cash on Counter.</p>
+        <div class="hero-actions">
+          <button id="openAiBtn" class="btn-aurora btn-ai-accent" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10.7l-5 3.6 1.9 5.7L12 16.5 7.1 20 9 14.3 4 10.7l6.1-1.9L12 3z"/></svg>
+            <span>Ask Aurora AI</span>
+          </button>
+          <button id="rouletteBtn" class="btn-ghost" type="button">
+            <span>🎲 Craving Roulette</span>
+          </button>
+          <div class="live-stat">
+            <span class="pulse-ring"></span>
+            <span>Kitchen Avg Wait: <strong id="avgKitchenWait">8 mins</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Order Status Tracker Card for Student -->
+      <div class="tracker-card glass-panel">
+        <div class="tracker-header">
+          <h3>Your Active Order Tracker</h3>
+          <span id="studentOrderCountBadge" class="count-pill">0 Active</span>
+        </div>
+        <div id="studentOrdersList" class="student-orders-list">
+          <div class="empty-state">
+            <p>No active orders for your USN yet.</p>
+            <span>Pick something delicious from the menu below!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Filters + Search -->
+    <div class="toolbar">
+      <div class="filter-pills" id="categoryFilters">
+        <button class="filter-pill active" data-cat="All">All Items (35)</button>
+        <button class="filter-pill" data-cat="Breakfast">Breakfast (9)</button>
+        <button class="filter-pill" data-cat="Lunch">Lunch (9)</button>
+        <button class="filter-pill" data-cat="Snacks">Snacks (10)</button>
+        <button class="filter-pill" data-cat="Juices">Juices & Drinks (7)</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="menuSearch" placeholder="Search dosa, biryani, samosa, juice..." />
+      </div>
+    </div>
+
+    <!-- Main Layout: Menu Grid + Cart Drawer -->
+    <div class="shop-layout">
+      <div id="menuGrid" class="menu-grid"></div>
+
+      <aside class="cart-panel glass-panel">
+        <div class="cart-header">
+          <h3>Your Tray</h3>
+          <span id="cartUsnTag" class="usn-chip">USN</span>
+        </div>
+        <div id="cartItems" class="cart-items">
+          <p class="muted-text">Your tray is empty. Tap "+ Add" on any dish.</p>
+        </div>
+        <div class="cart-footer">
+          <div class="summary-row">
+            <span>Est. Prep Time</span>
+            <strong id="cartEstTime">0 mins</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Payable</span>
+            <strong id="cartTotal">₹0</strong>
+          </div>
+          <div class="payment-selector" role="radiogroup" aria-label="Payment method">
+            <div class="payment-head-row">
+              <span class="payment-heading">Choose Payment Method</span>
+              <button id="topUpWalletBtn" class="wallet-topup-btn" type="button" title="Add ₹200 demo balance">+ Top Up</button>
+            </div>
+
+            <label class="pay-card selected" id="payCardUpi">
+              <input type="radio" name="paymentMethod" value="UPI" checked />
+              <div class="pay-card-info">
+                <div class="pay-card-title">📱 UPI (GPay / PhonePe) <span class="pay-chip">Instant</span></div>
+                <div class="pay-card-sub">Scan QR code or open UPI app</div>
+              </div>
+            </label>
+
+            <label class="pay-card" id="payCardCard">
+              <input type="radio" name="paymentMethod" value="Card" />
+              <div class="pay-card-info">
+                <div class="pay-card-title">💳 Debit / Credit Card</div>
+                <div class="pay-card-sub">Visa, Mastercard or RuPay</div>
+              </div>
+            </label>
+
+            <label class="pay-card" id="payCardWallet">
+              <input type="radio" name="paymentMethod" value="Campus Wallet" />
+              <div class="pay-card-info">
+                <div class="pay-card-title">🎓 Campus Wallet <span id="walletBalChip" class="pay-chip wallet-chip">₹500</span></div>
+                <div class="pay-card-sub">One-tap pay using student ID balance</div>
+              </div>
+            </label>
+
+            <label class="pay-card" id="payCardCash">
+              <input type="radio" name="paymentMethod" value="Cash on Counter" />
+              <div class="pay-card-info">
+                <div class="pay-card-title">💵 Cash on Counter</div>
+                <div class="pay-card-sub">Pay directly when picking up your tray</div>
+              </div>
+            </label>
+          </div>
+
+          <button id="placeOrderBtn" class="btn-aurora w-full" disabled>
+            <span>Pay via UPI &amp; Send Order</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 3: CANTEEN STAFF KITCHEN CONSOLE -->
+  <section id="staffView" class="container hidden">
+    <div class="staff-banner glass-panel">
+      <div>
+        <span class="pill-badge">Live Kitchen Display System (KDS)</span>
+        <h2>Canteen Staff <span class="aurora-text">Order Console</span></h2>
+        <p>Monitor incoming student USN orders, update completion ETAs, and mark orders ready for pickup.</p>
+      </div>
+      <div class="staff-metrics">
+        <div class="metric-box">
+          <span class="metric-label">Pending / Cooking</span>
+          <strong id="staffPendingCount" class="metric-val">0</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Completed Ready</span>
+          <strong id="staffCompletedCount" class="metric-val success-text">0</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Prepaid (UPI/Card/Wallet)</span>
+          <strong id="staffPrepaidCount" class="metric-val upi-text">0</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Cash Due</span>
+          <strong id="staffCashCount" class="metric-val cash-text">0</strong>
+        </div>
+        <button id="seedDemoOrderBtn" class="btn-ghost">+ Simulate Student Order</button>
+      </div>
+    </div>
+
+    <div class="staff-filter-bar">
+      <button class="filter-pill active" data-staff-filter="ALL">All Orders</button>
+      <button class="filter-pill" data-staff-filter="ACTIVE">In Progress</button>
+      <button class="filter-pill" data-staff-filter="COMPLETED">Completed</button>
+    </div>
+
+    <div id="staffOrdersGrid" class="staff-orders-grid"></div>
+  </section>
+
+  <!-- Craving Roulette Modal -->
+  <div id="rouletteModal" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <h3>Aurora Craving Roulette</h3>
+      <p class="muted-text">Can't decide between lectures? Let the kitchen pick for you.</p>
+      <div id="rouletteSlot" class="roulette-slot">Spinning...</div>
+      <div class="modal-actions">
+        <button id="closeRouletteBtn" class="btn-ghost">Close</button>
+        <button id="addRouletteItemBtn" class="btn-aurora">Add Winner to Tray</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPI Payment Modal -->
+  <div id="upiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="upiModalTitle">
+    <div class="modal-card glass-panel upi-modal-card">
+      <span class="pill-badge">Instant Campus UPI</span>
+      <h3 id="upiModalTitle" style="margin-top:10px;">Scan &amp; Pay <span id="upiAmountDisplay" class="aurora-text">₹0</span></h3>
+      <p class="muted-text" style="margin-top:4px;">Pay directly to Aurora Kitchen — zero extra fee.</p>
+
+      <div class="upi-qr-box">
+        <canvas id="upiQrCanvas" width="176" height="176" aria-label="UPI QR Code"></canvas>
+        <div class="upi-id-caption">UPI ID: <strong id="upiIdText">campusbite@upi</strong></div>
+      </div>
+
+      <a id="upiAppDeepLink" href="#" class="btn-ghost w-full upi-link-btn">Open UPI App (GPay / PhonePe / Paytm)</a>
+
+      <div class="input-group" style="text-align:left; margin:12px 0;">
+        <label for="upiUtrInput">UPI Reference / UTR (Optional for demo)</label>
+        <input type="text" id="upiUtrInput" placeholder="e.g. 432198765432 or last 4 digits" autocomplete="off" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelUpiBtn" class="btn-ghost" type="button">Cancel</button>
+        <button id="confirmUpiBtn" class="btn-complete" type="button" style="width:auto; padding:11px 18px;">✓ I Have Paid — Send Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Debit / Credit Card Modal -->
+  <div id="cardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal-card glass-panel upi-modal-card">
+      <span class="pill-badge">Secure Card Checkout (Demo)</span>
+      <h3 id="cardModalTitle" style="margin-top:10px;">Pay <span id="cardAmountDisplay" class="aurora-text">₹0</span> by Card</h3>
+      <p class="muted-text" style="margin-top:4px;">Visa • Mastercard • RuPay — Demo mode (no real charge)</p>
+
+      <form id="cardPayForm" class="auth-form" style="text-align:left; margin-top:14px;">
+        <div class="input-group">
+          <label for="cardHolderInput">Cardholder Name</label>
+          <input type="text" id="cardHolderInput" placeholder="e.g. Krishna" required />
+        </div>
+        <div class="input-group">
+          <label for="cardNumberInput">Card Number</label>
+          <input type="text" id="cardNumberInput" placeholder="4532 •••• •••• 8910" maxlength="19" required />
+        </div>
+        <div class="card-two-col">
+          <div class="input-group">
+            <label for="cardExpiryInput">Expiry</label>
+            <input type="text" id="cardExpiryInput" placeholder="08/29" maxlength="5" required />
+          </div>
+          <div class="input-group">
+            <label for="cardCvvInput">CVV</label>
+            <input type="password" id="cardCvvInput" placeholder="123" maxlength="4" required />
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:6px;">
+          <button id="cancelCardBtn" class="btn-ghost" type="button">Cancel</button>
+          <button id="confirmCardBtn" class="btn-complete" type="submit" style="width:auto; padding:11px 18px;">✓ Pay &amp; Send Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Aurora AI Assistant Drawer -->
+  <aside id="aiDrawer" class="ai-drawer glass-panel hidden" aria-label="Aurora AI Food Assistant">
+    <div class="ai-drawer-header">
+      <div>
+        <div class="ai-drawer-title">✨ Aurora AI Assistant</div>
+        <div id="aiModeText" class="ai-drawer-sub">Built-in Smart Menu AI • Instant</div>
+      </div>
+      <div class="ai-drawer-btns">
+        <button id="aiSettingsToggle" class="icon-btn ai-mini-icon" type="button" title="Configure Optional Gemini API Key">⚙️</button>
+        <button id="closeAiDrawerBtn" class="icon-btn ai-mini-icon" type="button" title="Close AI Assistant">✕</button>
+      </div>
+    </div>
+
+    <div id="aiSettingsBox" class="ai-settings-box hidden">
+      <label for="geminiApiKeyInput">Optional: Live Gemini API Key</label>
+      <input type="password" id="geminiApiKeyInput" placeholder="Paste Gemini key (saved only in your browser)" />
+      <div class="ai-settings-actions">
+        <button id="saveGeminiKeyBtn" class="btn-aurora btn-xs" type="button">Save Key</button>
+        <button id="clearGeminiKeyBtn" class="btn-ghost btn-xs" type="button">Use Built-in AI</button>
+      </div>
+      <small class="input-hint">Leave empty to use the built-in offline AI model — works with zero setup.</small>
+    </div>
+
+    <div id="aiQuickPrompts" class="ai-quick-prompts">
+      <button class="ai-chip" type="button" data-prompt="Best combo under ₹100">Combo under ₹100</button>
+      <button class="ai-chip" type="button" data-prompt="Fastest food in 4 mins">Fastest in 4 mins</button>
+      <button class="ai-chip" type="button" data-prompt="Spicy snack and cold juice">Snack + Juice</button>
+      <button class="ai-chip" type="button" data-prompt="Filling lunch under ₹90">Lunch under ₹90</button>
+    </div>
+
+    <div id="aiMessagesList" class="ai-messages-list"></div>
+
+    <form id="aiChatForm" class="ai-chat-form">
+      <input type="text" id="aiPromptInput" placeholder="Ask e.g. 'quick snack under ₹40'..." autocomplete="off" required />
+      <button type="submit" class="btn-aurora btn-xs">Send</button>
+    </form>
+  </aside>
+
+  <!-- Floating AI Button (Student View) -->
+  <button id="aiFabBtn" class="ai-fab btn-aurora hidden" type="button" aria-label="Open Aurora AI">
+    ✨ Aurora AI
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
