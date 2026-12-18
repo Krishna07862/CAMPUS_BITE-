@@ -1,0 +1,5 @@
+User-agents: *
+Allow: /
+
+Sitemap:
+https://campusbite-os.netlify.app/sitemap.xml
