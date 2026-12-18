@@ -1,5 +1,12 @@
+<<<<<<< HEAD
 User-agents: *
 Allow: /
 
 Sitemap:
+=======
+User-agents: *
+Allow: /
+
+Sitemap:
+>>>>>>> 0ef9d41 (Add Google tracking and verification tags)
 https://campusbite-os.netlify.app/sitemap.xml
